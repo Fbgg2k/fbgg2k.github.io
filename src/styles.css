@@ -234,5 +234,5 @@
 @media(prefers-reduced-motion:reduce){.language-toggle{transition:none}}
 @media(max-width:380px){.nav{gap:5px}.brand-mark{width:38px;height:38px}.nav-actions{gap:4px}}
 @media(max-width:320px){.nav{gap:4px}.brand{gap:7px}.brand-mark{width:34px;height:34px}.brand-copy strong{font-size:.7rem}.nav-actions{gap:3px}.theme-toggle,.language-toggle,.menu-toggle{width:32px;height:32px}.theme-toggle svg,.menu-toggle svg{width:16px;height:16px}.language-toggle svg{width:20px;height:20px}.footer{column-gap:12px}.footer-tech-item{width:32px;height:32px;min-height:32px;padding:0}}
-@media(prefers-reduced-motion:reduce){.brand-name-text,.brand-caret,.footer-name-text,.footer-name-text.is-visible{clip-path:none;animation:none}.footer-caret{display:none}}
+@media(prefers-reduced-motion:reduce){.brand-name-text,.footer-name-text.is-visible{animation-duration:.75s!important}.brand-caret,.footer-caret{display:none}}
 @media(max-width:1023px){.scroll-progress{top:72px}}
