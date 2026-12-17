@@ -76,8 +76,8 @@ export const translations = {
       description: 'Estou aberto a trocar ideias, conhecer projetos e conversar sobre oportunidades na área de tecnologia.'
     },
     footer: {
-      credit: 'Desenvolvido com React.',
-      backToTop: 'Voltar ao topo ↑'
+      builtWith: 'Feito com',
+      techStack: 'Tecnologias utilizadas no site'
     }
   },
   en: {
@@ -155,8 +155,8 @@ export const translations = {
       description: "I'm open to exchanging ideas, exploring projects, and discussing opportunities in technology."
     },
     footer: {
-      credit: 'Built with React.',
-      backToTop: 'Back to top ↑'
+      builtWith: 'Built with',
+      techStack: 'Technologies used on this site'
     }
   }
 } as const

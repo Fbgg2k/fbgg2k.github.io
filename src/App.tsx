@@ -9,6 +9,13 @@ import {TechnologyIcon} from './components/TechnologyIcon'
 import {profile,experiences,projects} from './data/portfolio'
 import {translations,type Language} from './data/translations'
 
+const footerTechnologies=[
+ {name:'React',label:'React'},
+ {name:'TypeScript',label:'TypeScript'},
+ {name:'Vite',label:'Vite'},
+ {name:'Tailwind',label:'Tailwind CSS'}
+] as const
+
 function Reveal({children,delay=0}:{children:React.ReactNode;delay?:number}){
  const reduced=useReducedMotion()
  return <motion.div initial={reduced?false:{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.15}} transition={{duration:.6,delay}}>{children}</motion.div>
@@ -75,5 +82,5 @@ export default function App(){
   </motion.article></Reveal>
  })}</div></div></section>
  <section className="section-shell" id="contact"><div className="container"><Reveal><div className="contact-panel"><span className="eyebrow">{t.contact.eyebrow}</span><h2>{t.contact.title} <em>{t.contact.emphasizedTitle}</em></h2><p>{t.contact.description}</p><div className="contact-actions"><a className="button primary" href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}`} target="_blank" rel="noopener noreferrer"><Mail size={17}/> Gmail</a><a className="button ghost" href={profile.github} target="_blank" rel="noreferrer"><Github size={17}/> GitHub</a><a className="button ghost" href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={17}/> LinkedIn</a></div></div></Reveal></div></section>
- </main><footer className="site-footer"><div className="footer container"><a className="footer-brand" href="#home" aria-label={t.nav.home}><span className="footer-brand-mark">FF<span>.</span></span><span className="footer-brand-name">Felipe Ferreira</span></a><span>© {new Date().getFullYear()} Felipe Ferreira. {t.footer.credit}</span><a href="#home">{t.footer.backToTop}</a></div></footer></>
+ </main><footer className="site-footer"><div className="footer container"><p className="footer-copyright">© {new Date().getFullYear()} Felipe Ferreira</p><div className="footer-tech" role="group" aria-label={t.footer.techStack}><span className="footer-tech-label">{t.footer.builtWith}</span>{footerTechnologies.map(technology=><span className="footer-tech-item" key={technology.name} title={technology.label}><TechnologyIcon name={technology.name} className="footer-tech-icon"/><span>{technology.label}</span></span>)}</div></div></footer></>
 }
