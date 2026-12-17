@@ -1,6 +1,6 @@
 import {useEffect,useState} from 'react'
 import {motion,useReducedMotion} from 'motion/react'
-import {ArrowDown,ArrowUpRight,Code2,Download,ExternalLink,Github,Linkedin,Mail,MapPin,Sparkles,GraduationCap,BriefcaseBusiness} from 'lucide-react'
+import {ArrowDown,ArrowUpRight,Check,Code2,Copy,Download,ExternalLink,Github,Linkedin,Mail,MapPin,Sparkles,GraduationCap,BriefcaseBusiness} from 'lucide-react'
 import {Navbar} from './components/Navbar'
 import {ScrollProgress} from './components/ScrollProgress'
 import {SectionHeading} from './components/SectionHeading'
@@ -13,8 +13,25 @@ function Reveal({children,delay=0}:{children:React.ReactNode;delay?:number}){
 export default function App(){
  const [active,setActive]=useState('home')
  const [projectFilter,setProjectFilter]=useState('Todos')
+ const [emailCopied,setEmailCopied]=useState(false)
  const projectCategories=['Todos',...Array.from(new Set(projects.map(project=>project.category)))]
  const filteredProjects=projectFilter==='Todos'?projects:projects.filter(project=>project.category===projectFilter)
+ async function copyEmail(){
+  try{
+   await navigator.clipboard.writeText(profile.email)
+  }catch{
+   const input=document.createElement('textarea')
+   input.value=profile.email
+   input.style.position='fixed'
+   input.style.opacity='0'
+   document.body.appendChild(input)
+   input.select()
+   document.execCommand('copy')
+   input.remove()
+  }
+  setEmailCopied(true)
+  window.setTimeout(()=>setEmailCopied(false),2200)
+ }
  useEffect(()=>{const nodes=document.querySelectorAll<HTMLElement>('main section[id]')
  const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)setActive(e.target.id)}),{rootMargin:'-35% 0px -55% 0px'})
  nodes.forEach(n=>observer.observe(n));return()=>observer.disconnect()},[])
@@ -43,6 +60,6 @@ export default function App(){
  <section className="section-shell tinted" id="projects"><div className="container"><Reveal><SectionHeading eyebrow="04 / PROJETOS" title="Projetos em destaque" description="Experimentos, desafios e aplicações que fazem parte da minha evolução como desenvolvedor."/></Reveal>
  <div className="project-filters" role="group" aria-label="Filtrar projetos por categoria">{projectCategories.map(category=><button key={category} type="button" className={projectFilter===category?'active':''} aria-pressed={projectFilter===category} onClick={()=>setProjectFilter(category)}>{category}</button>)}</div>
  <div className="projects-grid">{filteredProjects.map((p,i)=><Reveal key={p.name} delay={i*.09}><motion.article className="project-card" whileHover={{y:-7}}><div className={`project-art art-${i+1}`}><span>{p.category}</span><Code2 size={54}/><b>0{i+1}</b></div><div className="project-body"><small>Projeto de portfólio / estudo</small><h3>{p.name}</h3><p>{p.description}</p><div className="tags">{p.stack.map(t=><span key={t}>{t}</span>)}</div><a href={p.href} target="_blank" rel="noreferrer">Ver repositório <ExternalLink size={14}/></a></div></motion.article></Reveal>)}</div></div></section>
- <section className="section-shell" id="contact"><div className="container"><Reveal><div className="contact-panel"><span className="eyebrow">05 / CONTATO</span><h2>Vamos construir algo <em>incrível?</em></h2><p>Estou aberto a trocar ideias, conhecer projetos e conversar sobre oportunidades na área de tecnologia.</p><div className="contact-actions"><a className="button primary" href={`mailto:${profile.email}`}><Mail size={17}/> Enviar e-mail</a><a className="button ghost" href={profile.github} target="_blank" rel="noreferrer"><Github size={17}/> GitHub</a><a className="button ghost" href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={17}/> LinkedIn</a></div></div></Reveal></div></section>
+ <section className="section-shell" id="contact"><div className="container"><Reveal><div className="contact-panel"><span className="eyebrow">05 / CONTATO</span><h2>Vamos construir algo <em>incrível?</em></h2><p>Estou aberto a trocar ideias, conhecer projetos e conversar sobre oportunidades na área de tecnologia.</p><div className="contact-email"><Mail size={17}/><span>{profile.email}</span><button type="button" aria-label={emailCopied?'E-mail copiado':'Copiar e-mail'} onClick={copyEmail}>{emailCopied?<Check size={16}/>:<Copy size={16}/>}<span>{emailCopied?'Copiado':'Copiar'}</span></button></div><div className="contact-actions"><a className="button primary" href={`mailto:${profile.email}`}><Mail size={17}/> Enviar e-mail</a><a className="button ghost" href={profile.github} target="_blank" rel="noreferrer"><Github size={17}/> GitHub</a><a className="button ghost" href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={17}/> LinkedIn</a></div></div></Reveal></div></section>
  </main><footer className="footer container"><a className="brand" href="#home">FF<span>.</span></a><span>© {new Date().getFullYear()} Felipe Ferreira. Desenvolvido com React.</span><a href="#home">Voltar ao topo ↑</a></footer><span className="active-section" aria-hidden="true">{active}</span></>
 }
