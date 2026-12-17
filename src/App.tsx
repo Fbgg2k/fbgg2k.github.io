@@ -1,9 +1,10 @@
 import {useEffect,useState} from 'react'
 import {motion,useReducedMotion} from 'motion/react'
-import {ArrowDown,ArrowUpRight,Check,Code2,Copy,Download,Github,Linkedin,Mail,MapPin,ShoppingBag,Sparkles,GraduationCap,BriefcaseBusiness,Swords} from 'lucide-react'
+import {ArrowDown,ArrowUpRight,Award,Check,Code2,Copy,Download,Github,Linkedin,Mail,MapPin,ShoppingBag,Sparkles,GraduationCap,BriefcaseBusiness,Swords} from 'lucide-react'
 import {Navbar} from './components/Navbar'
 import {ScrollProgress} from './components/ScrollProgress'
 import {SectionHeading} from './components/SectionHeading'
+import {TechnologyIcon} from './components/TechnologyIcon'
 import {profile,technologies,experiences,projects} from './data/portfolio'
 
 function Reveal({children,delay=0}:{children:React.ReactNode;delay?:number}){
@@ -46,6 +47,7 @@ export default function App(){
  <div className="hero-location"><MapPin size={15}/> Brasil <span>•</span> Desenvolvendo o próximo passo</div></div>
  <motion.div className="hero-visual" initial={{opacity:0,scale:.9}} animate={{opacity:1,scale:1}} transition={{duration:.8,delay:.2}}>
  <div className="orbit orbit-a"/><div className="orbit orbit-b"/><div className="glow"/>
+ <svg className="hero-network" viewBox="0 0 420 340" fill="none" aria-hidden="true"><path d="m31 180 68-96 85 48 93-72 105 85M99 84l20 166 65-118 93 98 105-85M119 250l115-20 43 40"/><g><circle cx="31" cy="180" r="4"/><circle cx="99" cy="84" r="4"/><circle cx="119" cy="250" r="4"/><circle cx="184" cy="132" r="4"/><circle cx="277" cy="60" r="4"/><circle cx="277" cy="258" r="4"/><circle cx="382" cy="145" r="4"/></g></svg>
  <div className="portrait"><img src={`${import.meta.env.BASE_URL}images/felipe-ferreira.jpg`} alt="Felipe Ferreira" width="768" height="961"/></div>
  <div className="float-chip code-chip"><Code2 size={16}/> &lt;code /&gt;</div><div className="float-chip spark-chip"><Sparkles size={16}/> Criatividade + código</div>
  <div className="visual-caption"><i/> Construindo experiências digitais</div></motion.div></div>
@@ -54,9 +56,9 @@ export default function App(){
  <div className="about-grid"><Reveal><article className="glass-card about-card"><span className="feature-icon"><Sparkles/></span><h3>Desenvolvimento com propósito</h3><p>{profile.summary} Gosto de aprender novas ferramentas, compreender desafios e evoluir continuamente como profissional.</p><p>Atualmente direciono meus estudos para desenvolvimento Full Stack, conectando interfaces, regras de negócio, APIs e persistência de dados.</p></article></Reveal>
  <Reveal delay={.12}><div className="facts"><div className="fact"><GraduationCap/><div><b>Formação</b><span>Engenharia de Software e Desenvolvimento de Sistemas</span></div></div><div className="fact"><BriefcaseBusiness/><div><b>Foco profissional</b><span>Desenvolvimento Full Stack</span></div></div><div className="fact"><Code2/><div><b>Interesses</b><span>Web, APIs, qualidade de software e boas práticas</span></div></div></div></Reveal></div></div></section>
  <section className="section-shell tinted" id="skills"><div className="container"><Reveal><SectionHeading eyebrow="02 / TECNOLOGIAS" title="Ferramentas que utilizo" description="Tecnologias com as quais estudo, pratico e desenvolvo projetos."/></Reveal>
- <div className="tech-grid">{technologies.map(([name,group],i)=><Reveal key={name} delay={i*.035}><motion.div className="tech-card" whileHover={{y:-6,borderColor:'rgba(146,119,255,.7)'}}><span>{name.slice(0,2).toUpperCase()}</span><b>{name}</b><small>{group}</small></motion.div></Reveal>)}</div></div></section>
+ <div className="tech-grid">{technologies.map(([name,group],i)=><Reveal key={name} delay={i*.035}><motion.div className="tech-card" whileHover={{y:-6,borderColor:'rgba(146,119,255,.7)'}}><span className="tech-card-icon"><TechnologyIcon name={name}/></span><b>{name}</b><small>{group}</small></motion.div></Reveal>)}</div></div></section>
  <section className="section-shell" id="experience"><div className="container"><Reveal><SectionHeading eyebrow="03 / TRAJETÓRIA" title="Experiência & formação" description="Marcos da minha caminhada profissional e de aprendizado."/></Reveal>
- <div className="timeline">{experiences.map((item,i)=><Reveal key={item.title} delay={i*.08}><article className="timeline-item"><span className="timeline-dot"/><small>{item.period}</small><div className="timeline-card"><h3>{item.title}</h3><p>{item.description}</p></div></article></Reveal>)}</div></div></section>
+ <div className="timeline">{experiences.map((item,i)=>{const TimelineIcon=item.kind==='work'?BriefcaseBusiness:item.kind==='education'?GraduationCap:Award;return <Reveal key={item.title} delay={i*.08}><article className="timeline-item"><span className="timeline-dot"><TimelineIcon size={16}/></span><small>{item.period}</small><div className="timeline-card"><h3>{item.title}</h3><p>{item.description}</p></div></article></Reveal>})}</div></div></section>
  <section className="section-shell tinted" id="projects"><div className="container"><Reveal><SectionHeading eyebrow="04 / PROJETOS" title="Projetos em destaque" description="Experimentos, desafios e aplicações que fazem parte da minha evolução como desenvolvedor."/></Reveal>
  <div className="project-filters" role="group" aria-label="Filtrar projetos por categoria">{projectCategories.map(category=><button key={category} type="button" className={projectFilter===category?'active':''} aria-pressed={projectFilter===category} onClick={()=>setProjectFilter(category)}>{category}</button>)}</div>
  <div className="projects-grid">{filteredProjects.map((p,i)=>{
@@ -72,7 +74,7 @@ export default function App(){
    <div className="project-body">
     <h3>{p.name}</h3>
     <p>{p.description}</p>
-    <div className="tags">{p.stack.map(t=><span key={t}>{t}</span>)}</div>
+    <div className="tags">{p.stack.map(t=><span className="tech-tag" key={t}><TechnologyIcon name={t}/>{t}</span>)}</div>
     <a href={p.href} target="_blank" rel="noreferrer"><span>Ver repositório</span><ArrowUpRight size={17}/></a>
    </div>
   </motion.article></Reveal>
