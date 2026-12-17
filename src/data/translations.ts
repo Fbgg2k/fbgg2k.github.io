@@ -12,8 +12,6 @@ export const translations = {
       experience: 'Experiência',
       projects: 'Projetos',
       contact: 'Contato',
-      techSites: 'Sites oficiais das tecnologias',
-      officialSite: 'site oficial',
       enableLightTheme: 'Ativar tema claro',
       enableDarkTheme: 'Ativar tema escuro',
       lightTheme: 'Tema claro',
@@ -79,7 +77,9 @@ export const translations = {
     },
     footer: {
       builtWith: 'Feito com',
-      techStack: 'Tecnologias utilizadas no site'
+      techStack: 'Tecnologias utilizadas no site',
+      officialSite: 'site oficial',
+      coffee: 'Pausa para café'
     }
   },
   en: {
@@ -93,8 +93,6 @@ export const translations = {
       experience: 'Experience',
       projects: 'Projects',
       contact: 'Contact',
-      techSites: 'Official technology websites',
-      officialSite: 'official website',
       enableLightTheme: 'Switch to light theme',
       enableDarkTheme: 'Switch to dark theme',
       lightTheme: 'Light theme',
@@ -160,7 +158,9 @@ export const translations = {
     },
     footer: {
       builtWith: 'Built with',
-      techStack: 'Technologies used on this site'
+      techStack: 'Technologies used on this site',
+      officialSite: 'official website',
+      coffee: 'Coffee break'
     }
   }
 } as const
