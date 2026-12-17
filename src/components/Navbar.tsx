@@ -1,5 +1,5 @@
 import {useEffect,useState} from 'react'
-import {Menu,X,Github,Linkedin,Moon,Sun} from 'lucide-react'
+import {Menu,X,Github,Home,Linkedin,Moon,Sun} from 'lucide-react'
 import {profile} from '../data/portfolio'
 import {translations,type Language} from '../data/translations'
 
@@ -41,7 +41,7 @@ export function Navbar({activeSection,language,onToggleLanguage}:NavbarProps){
   return()=>window.removeEventListener('keydown',closeOnEscape)
  },[])
  return <header className="site-header"><nav className="nav container" aria-label={t.nav.label}>
- <a className="brand" href="#home" aria-label={t.nav.home} onClick={()=>setOpen(false)}><span className="brand-mark">FF<span>.</span></span><span className="brand-copy"><strong>Felipe Ferreira</strong><small>{role}</small></span></a>
+ <a className="brand" href="#home" aria-label={t.nav.home} onClick={()=>setOpen(false)}><span className="brand-mark"><span className="brand-initials">FF<span>.</span></span><Home className="brand-home" aria-hidden="true"/></span><span className="brand-copy"><strong>Felipe Ferreira</strong><small>{role}</small></span></a>
  <div className={`nav-links ${open?'is-open':''}`} id="portfolio-navigation">{links.map(([label,section])=><a key={section} className={activeSection===section?'is-active':''} href={`#${section}`} aria-current={activeSection===section?'location':undefined} onClick={()=>setOpen(false)}>{label}</a>)}
  <div className="nav-social"><a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github/></a><a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin/></a></div></div>
  <div className="nav-actions">
