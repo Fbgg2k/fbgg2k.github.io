@@ -8,10 +8,12 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/fbferreiragg/'
 }
 export const technologies = [
-  ['JavaScript','Frontend / Backend'],['TypeScript','Frontend / Backend'],['React','Frontend'],
-  ['Angular','Frontend'],['Node.js','Backend'],['C#','.NET / Backend'],['Java','Backend'],
-  ['Python','Backend'],['MongoDB','Banco de dados'],['SQL','Banco de dados'],
-  ['Git','Ferramentas'],['Linux','Ferramentas']
+  ['C#','.NET / Backend'],['Java','Backend'],['JavaScript','Frontend / Backend'],
+  ['Python','Backend'],['TypeScript','Frontend / Backend'],['React','Frontend'],
+  ['Angular','Frontend'],['Bootstrap','Frontend'],['Git','Versionamento'],
+  ['GitHub','Repositórios'],['Node.js','Backend'],['Linux','Sistema operacional'],
+  ['.NET MVC','Framework web'],['MongoDB','NoSQL'],['SQL','Banco de dados'],
+  ['Apache','Servidor web'],['Nginx','Servidor web']
 ]
 export const experiences = [
   {

@@ -4,8 +4,9 @@ import {ArrowDown,ArrowUpRight,Award,Check,Code2,Copy,Download,Github,Linkedin,M
 import {Navbar} from './components/Navbar'
 import {ScrollProgress} from './components/ScrollProgress'
 import {SectionHeading} from './components/SectionHeading'
+import {TechnologyCarousel} from './components/TechnologyCarousel'
 import {TechnologyIcon} from './components/TechnologyIcon'
-import {profile,technologies,experiences,projects} from './data/portfolio'
+import {profile,experiences,projects} from './data/portfolio'
 
 function Reveal({children,delay=0}:{children:React.ReactNode;delay?:number}){
  const reduced=useReducedMotion()
@@ -56,7 +57,7 @@ export default function App(){
  <div className="about-grid"><Reveal><article className="glass-card about-card"><span className="feature-icon"><Sparkles/></span><h3>Desenvolvimento com propósito</h3><p>{profile.summary} Gosto de aprender novas ferramentas, compreender desafios e evoluir continuamente como profissional.</p><p>Atualmente direciono meus estudos para desenvolvimento Full Stack, conectando interfaces, regras de negócio, APIs e persistência de dados.</p></article></Reveal>
  <Reveal delay={.12}><div className="facts"><div className="fact"><GraduationCap/><div><b>Formação</b><span>Engenharia de Software e Desenvolvimento de Sistemas</span></div></div><div className="fact"><BriefcaseBusiness/><div><b>Foco profissional</b><span>Desenvolvimento Full Stack</span></div></div><div className="fact"><Code2/><div><b>Interesses</b><span>Web, APIs, qualidade de software e boas práticas</span></div></div></div></Reveal></div></div></section>
  <section className="section-shell tinted" id="skills"><div className="container"><Reveal><SectionHeading eyebrow="02 / TECNOLOGIAS" title="Ferramentas que utilizo" description="Tecnologias com as quais estudo, pratico e desenvolvo projetos."/></Reveal>
- <div className="tech-grid">{technologies.map(([name,group],i)=><Reveal key={name} delay={i*.035}><motion.div className="tech-card" whileHover={{y:-6,borderColor:'rgba(146,119,255,.7)'}}><span className="tech-card-icon"><TechnologyIcon name={name}/></span><b>{name}</b><small>{group}</small></motion.div></Reveal>)}</div></div></section>
+ <TechnologyCarousel/></div></section>
  <section className="section-shell" id="experience"><div className="container"><Reveal><SectionHeading eyebrow="03 / TRAJETÓRIA" title="Experiência & formação" description="Marcos da minha caminhada profissional e de aprendizado."/></Reveal>
  <div className="timeline">{experiences.map((item,i)=>{const TimelineIcon=item.kind==='work'?BriefcaseBusiness:item.kind==='education'?GraduationCap:Award;return <Reveal key={item.title} delay={i*.08}><article className="timeline-item"><span className="timeline-dot"><TimelineIcon size={16}/></span><small>{item.period}</small><div className="timeline-card"><h3>{item.title}</h3><p>{item.description}</p></div></article></Reveal>})}</div></div></section>
  <section className="section-shell tinted" id="projects"><div className="container"><Reveal><SectionHeading eyebrow="04 / PROJETOS" title="Projetos em destaque" description="Experimentos, desafios e aplicações que fazem parte da minha evolução como desenvolvedor."/></Reveal>
