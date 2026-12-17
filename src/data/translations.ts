@@ -24,8 +24,6 @@ export const translations = {
     hero: {
       availability: 'Disponível para oportunidades',
       greeting: 'Olá, eu sou',
-      exploreProjects: 'Ver projetos',
-      contact: 'Vamos conversar',
       resume: 'Currículo',
       country: 'Brasil',
       nextStep: 'Desenvolvendo o próximo passo',
@@ -105,8 +103,6 @@ export const translations = {
     hero: {
       availability: 'Open to opportunities',
       greeting: 'Hello, I am',
-      exploreProjects: 'View projects',
-      contact: "Let's talk",
       resume: 'Resume (Portuguese PDF)',
       country: 'Brazil',
       nextStep: 'Building the next step',

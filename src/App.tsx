@@ -37,7 +37,7 @@ export default function App(){
  <motion.h1 initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{duration:.7}}>Felipe <span>Ferreira</span></motion.h1>
  <motion.h2 initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.25}}>{profileText.role}<b className="cursor">_</b></motion.h2>
  <p className="hero-description">{profileText.headline} {t.hero.description}</p>
- <div className="hero-actions"><a className="button primary" href="#projects">{t.hero.exploreProjects} <ArrowUpRight size={17}/></a><a className="button ghost" href="#contact">{t.hero.contact} <Mail size={17}/></a><a className="button ghost" href={`${import.meta.env.BASE_URL}assets/documents/felipe-ferreira-cv.pdf`} target="_blank" rel="noreferrer">{t.hero.resume} <Download size={17}/></a></div>
+ <div className="hero-actions"><a className="button primary" href={`${import.meta.env.BASE_URL}assets/documents/felipe-ferreira-cv.pdf`} target="_blank" rel="noreferrer">{t.hero.resume} <Download size={17}/></a></div>
  <div className="hero-location"><MapPin size={15}/> {t.hero.country} <span>•</span> {t.hero.nextStep}</div></div>
  <motion.div className="hero-visual" initial={{opacity:0,scale:.9}} animate={{opacity:1,scale:1}} transition={{duration:.8,delay:.2}}>
  <div className="orbit orbit-a"/><div className="orbit orbit-b"/><div className="glow"/>
@@ -75,5 +75,5 @@ export default function App(){
   </motion.article></Reveal>
  })}</div></div></section>
  <section className="section-shell" id="contact"><div className="container"><Reveal><div className="contact-panel"><span className="eyebrow">{t.contact.eyebrow}</span><h2>{t.contact.title} <em>{t.contact.emphasizedTitle}</em></h2><p>{t.contact.description}</p><div className="contact-actions"><a className="button primary" href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}`} target="_blank" rel="noopener noreferrer"><Mail size={17}/> Gmail</a><a className="button ghost" href={profile.github} target="_blank" rel="noreferrer"><Github size={17}/> GitHub</a><a className="button ghost" href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={17}/> LinkedIn</a></div></div></Reveal></div></section>
- </main><footer className="site-footer"><div className="footer container"><a className="brand" href="#home">FF<span>.</span></a><span>© {new Date().getFullYear()} Felipe Ferreira. {t.footer.credit}</span><a href="#home">{t.footer.backToTop}</a></div></footer><span className="active-section" aria-hidden="true">{active}</span></>
+ </main><footer className="site-footer"><div className="footer container"><a className="footer-brand" href="#home" aria-label={t.nav.home}><span className="footer-brand-mark">FF<span>.</span></span><span className="footer-brand-name">Felipe Ferreira</span></a><span>© {new Date().getFullYear()} Felipe Ferreira. {t.footer.credit}</span><a href="#home">{t.footer.backToTop}</a></div></footer></>
 }
