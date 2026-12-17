@@ -57,7 +57,7 @@ export default function App(){
  <motion.h1 initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{duration:.7}}>Felipe <span>Ferreira</span></motion.h1>
  <motion.h2 initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.25}}>{profileText.role}<b className="cursor">_</b></motion.h2>
  <p className="hero-description">{profileText.headline} {t.hero.description}</p>
- <div className="hero-actions"><a className="button primary" href={`${import.meta.env.BASE_URL}assets/documents/felipe-ferreira-cv.pdf`} target="_blank" rel="noreferrer">{t.hero.resume} <Download size={17}/></a></div>
+ <div className="hero-actions"><a className="button primary" href={`${import.meta.env.BASE_URL}assets/documents/9ce5321-0eb6-48aa-827a-17Te493.pdf`} target="_blank" rel="noreferrer">{t.hero.resume} <Download size={17}/></a></div>
  <div className="hero-location"><MapPin size={15}/> {t.hero.country} <span>•</span> {t.hero.nextStep}</div></div>
  <motion.div className="hero-visual" initial={{opacity:0,scale:.9}} animate={{opacity:1,scale:1}} transition={{duration:.8,delay:.2}}>
  <div className="orbit orbit-a"/><div className="orbit orbit-b"/><div className="glow"/>
