@@ -2,6 +2,14 @@ import {useEffect,useState} from 'react'
 import {Menu,X,Github,Home,Linkedin,Moon,Sun} from 'lucide-react'
 import {profile} from '../data/portfolio'
 import {translations,type Language} from '../data/translations'
+import {TechnologyIcon} from './TechnologyIcon'
+
+const technologyLinks=[
+ {name:'React',label:'React',url:'https://react.dev/'},
+ {name:'TypeScript',label:'TypeScript',url:'https://www.typescriptlang.org/'},
+ {name:'Vite',label:'Vite',url:'https://vite.dev/'},
+ {name:'Tailwind',label:'Tailwind CSS',url:'https://tailwindcss.com/'}
+] as const
 
 function LanguageFlag({language}:{language:Language}){
  return <svg viewBox="0 0 36 36" aria-hidden="true">
@@ -41,9 +49,10 @@ export function Navbar({activeSection,language,onToggleLanguage}:NavbarProps){
   return()=>window.removeEventListener('keydown',closeOnEscape)
  },[])
  return <header className="site-header"><nav className="nav container" aria-label={t.nav.label}>
- <a className="brand" href="#home" aria-label={t.nav.home} onClick={()=>setOpen(false)}><span className="brand-mark"><Home className="brand-home" aria-hidden="true"/></span><span className="brand-copy"><strong>Felipe Ferreira</strong><small>{role}</small></span></a>
+ <a className="brand" href="#home" aria-label={t.nav.home} onClick={()=>setOpen(false)}><span className="brand-mark"><Home className="brand-home" aria-hidden="true"/></span><span className="brand-copy"><strong className="brand-name"><span className="brand-name-text">Felipe Ferreira</span><span className="brand-caret" aria-hidden="true"/></strong><small>{role}</small></span></a>
  <div className={`nav-links ${open?'is-open':''}`} id="portfolio-navigation">{links.map(([label,section])=><a key={section} className={activeSection===section?'is-active':''} href={`#${section}`} aria-current={activeSection===section?'location':undefined} onClick={()=>setOpen(false)}>{label}</a>)}
- <div className="nav-social"><a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github/></a><a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin/></a></div></div>
+ <div className="nav-social"><a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github/></a><a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin/></a></div>
+ <div className="nav-tech" role="group" aria-label={t.nav.techSites}>{technologyLinks.map(technology=><a key={technology.name} href={technology.url} target="_blank" rel="noopener noreferrer" aria-label={`${technology.label} — ${t.nav.officialSite}`} title={technology.label}><TechnologyIcon name={technology.name}/></a>)}</div></div>
  <div className="nav-actions">
   <button className="theme-toggle" type="button" aria-label={theme==='dark'?t.nav.enableLightTheme:t.nav.enableDarkTheme} title={theme==='dark'?t.nav.lightTheme:t.nav.darkTheme} onClick={()=>setTheme(theme==='dark'?'light':'dark')}>{theme==='dark'?<Sun/>:<Moon/>}</button>
   <button className="language-toggle" type="button" aria-label={language==='pt-BR'?t.nav.switchToEnglish:t.nav.switchToPortuguese} title={language==='pt-BR'?t.nav.switchToEnglish:t.nav.switchToPortuguese} onClick={onToggleLanguage}><LanguageFlag language={language}/></button>
