@@ -36,7 +36,7 @@ export default function App(){
  const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)setActive(e.target.id)}),{rootMargin:'-35% 0px -55% 0px'})
  nodes.forEach(n=>observer.observe(n));return()=>observer.disconnect()},[])
  return <>
- <ScrollProgress/><Navbar/><main>
+ <ScrollProgress/><Navbar activeSection={active}/><main>
  <section className="hero section-shell" id="home"><div className="hero-grid container"><div className="hero-copy">
  <div className="availability"><i/> Disponível para oportunidades</div><p className="hero-kicker">Olá, eu sou</p>
  <motion.h1 initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{duration:.7}}>Felipe <span>Ferreira</span></motion.h1>
