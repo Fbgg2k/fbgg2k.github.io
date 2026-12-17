@@ -206,8 +206,8 @@
 @media(prefers-reduced-motion:reduce){.tech-carousel .tech-grid.tech-carousel-track{animation:none}}
 .site-footer{position:relative;border-top:0;background:linear-gradient(180deg,#11182788,#090d18)}
 .site-footer::before{position:absolute;top:0;left:0;right:0;height:1px;content:"";background:linear-gradient(90deg,transparent,#48dfd06b 22%,#9277ff9a 50%,#48dfd06b 78%,transparent)}
-.footer{min-height:104px;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"copyright technologies";align-items:center;gap:28px;border-top:0;font-size:.76rem}
-.footer-copyright{grid-area:copyright;margin:0;color:var(--muted)}
+.footer{min-height:104px;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"signature technologies";align-items:center;gap:28px;border-top:0;font-size:.76rem}
+.footer-signature{grid-area:signature;margin:0;color:var(--muted)}
 .footer-tech{grid-area:technologies;display:flex;align-items:center;justify-self:end;gap:9px;flex-wrap:wrap}
 .footer-tech-label{margin-right:3px;color:var(--muted);font-size:.72rem}
 .footer-tech-item{width:36px;height:36px;display:grid;place-items:center;padding:0;border:1px solid var(--line);border-radius:50%;color:var(--muted);background:#ffffff05;transition:background .18s ease,border-color .18s ease,transform .18s ease}
@@ -225,7 +225,7 @@
 :root[data-theme="light"] .site-footer{background:linear-gradient(180deg,#e9eef8,#f4f7fc)}
 :root[data-theme="light"] .footer-tech-item{background:#ffffffa8}
 :root[data-theme="light"] .footer-tech-item:hover{background:#6652c712}
-@media(max-width:700px){.footer{min-height:0;grid-template-columns:1fr;grid-template-areas:"technologies" "copyright";gap:16px;padding-block:22px}.footer-tech{justify-self:start}.footer-tech-label{flex-basis:100%;margin:0}.footer-copyright{font-size:.72rem}}
+@media(max-width:700px){.footer{min-height:0;grid-template-columns:1fr;grid-template-areas:"technologies" "signature";gap:16px;padding-block:22px}.footer-tech{justify-self:start}.footer-tech-label{flex-basis:100%;margin:0}.footer-signature{font-size:.72rem}}
 .language-toggle{width:40px;height:40px;display:grid;place-items:center;padding:0;border:1px solid var(--line);border-radius:12px;color:inherit;background:var(--surface);cursor:pointer;transition:border-color .2s,transform .2s}
 .language-toggle:hover{border-color:#9277ff99;transform:translateY(-1px)}
 .language-toggle:focus-visible{outline:2px solid var(--purple);outline-offset:3px}

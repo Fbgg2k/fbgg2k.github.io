@@ -20,10 +20,10 @@ function Reveal({children,delay=0}:{children:React.ReactNode;delay?:number}){
  const reduced=useReducedMotion()
  return <motion.div initial={reduced?false:{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.15}} transition={{duration:.6,delay}}>{children}</motion.div>
 }
-function FooterCredit({year}:{year:number}){
+function FooterName(){
  const nameRef=useRef<HTMLSpanElement>(null)
  const isInView=useInView(nameRef)
- return <p className="footer-copyright">© {year} <span className="footer-name"><span ref={nameRef} className={`footer-name-text${isInView?' is-visible':''}`}>Felipe Ferreira</span><span className={`footer-caret${isInView?' is-visible':''}`} aria-hidden="true"/></span></p>
+ return <p className="footer-signature"><span className="footer-name"><span ref={nameRef} className={`footer-name-text${isInView?' is-visible':''}`}>Felipe Ferreira</span><span className={`footer-caret${isInView?' is-visible':''}`} aria-hidden="true"/></span></p>
 }
 function CoffeePixelIcon({label}:{label:string}){
  return <svg className="footer-coffee-icon" viewBox="0 0 16 16" shapeRendering="crispEdges" role="img" aria-label={label}>
@@ -95,5 +95,5 @@ export default function App(){
   </motion.article></Reveal>
  })}</div></div></section>
  <section className="section-shell" id="contact"><div className="container"><Reveal><div className="contact-panel"><span className="eyebrow">{t.contact.eyebrow}</span><h2>{t.contact.title} <em>{t.contact.emphasizedTitle}</em></h2><p>{t.contact.description}</p><div className="contact-actions"><a className="button primary" href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}`} target="_blank" rel="noopener noreferrer"><Mail size={17}/> Gmail</a><a className="button ghost" href={profile.github} target="_blank" rel="noreferrer"><Github size={17}/> GitHub</a><a className="button ghost" href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={17}/> LinkedIn</a></div></div></Reveal></div></section>
- </main><footer className="site-footer"><div className="footer container"><FooterCredit year={new Date().getFullYear()}/><div className="footer-tech" role="group" aria-label={t.footer.techStack}><span className="footer-tech-label">{t.footer.builtWith}</span>{footerTechnologies.map(technology=><a className="footer-tech-item" key={technology.name} href={technology.url} target="_blank" rel="noopener noreferrer" aria-label={`${technology.label} — ${t.footer.officialSite}`}><TechnologyIcon name={technology.name} className="footer-tech-icon"/></a>)}<CoffeePixelIcon label={t.footer.coffee}/></div></div></footer></>
+ </main><footer className="site-footer"><div className="footer container"><FooterName/><div className="footer-tech" role="group" aria-label={t.footer.techStack}><span className="footer-tech-label">{t.footer.builtWith}</span>{footerTechnologies.map(technology=><a className="footer-tech-item" key={technology.name} href={technology.url} target="_blank" rel="noopener noreferrer" aria-label={`${technology.label} — ${t.footer.officialSite}`}><TechnologyIcon name={technology.name} className="footer-tech-icon"/></a>)}<CoffeePixelIcon label={t.footer.coffee}/></div></div></footer></>
 }
