@@ -192,13 +192,11 @@
 @media(prefers-reduced-motion:reduce){.hero-network path,.timeline-dot::after{animation:none}}
 .tech-carousel{width:100%;overflow:hidden;container-type:inline-size}
 .tech-carousel:focus-visible{outline:2px solid var(--purple);outline-offset:4px;border-radius:16px}
-.tech-grid.tech-carousel-track{display:flex;width:max-content;gap:0;overflow:visible;padding:5px 0 16px;animation:technology-carousel-scroll 51s linear infinite;animation-play-state:paused;will-change:transform}
+.tech-grid.tech-carousel-track{display:flex;width:max-content;gap:0;overflow:visible;padding:5px 0 16px;animation:technology-carousel-scroll 43s linear infinite;animation-play-state:paused;will-change:transform}
 .tech-carousel.is-visible .tech-carousel-track{animation-play-state:running}
-.tech-carousel:hover .tech-carousel-track,.tech-carousel:focus-within .tech-carousel-track{animation-play-state:paused}
 .tech-carousel-group{display:flex;flex:none;gap:14px;padding-right:14px}
-.tech-carousel-track .tech-card{flex:0 0 calc((100cqw - 56px)/5);min-height:176px;align-items:center;justify-content:center;text-align:center}
-.tech-carousel-track .tech-card small{min-height:1.2em}
+.tech-carousel-track .tech-card{flex:0 0 calc((100cqw - 70px)/6);min-height:146px;padding:14px;align-items:center;justify-content:center;text-align:center}
 @keyframes technology-carousel-scroll{to{transform:translateX(-50%)}}
-@media(max-width:900px){.tech-carousel-track .tech-card{flex-basis:calc((100cqw - 28px)/3)}}
+@media(max-width:900px){.tech-carousel-track .tech-card{flex-basis:calc((100cqw - 42px)/4)}}
 @media(max-width:700px){.tech-carousel-track .tech-card{flex-basis:calc((100cqw - 14px)/2)}}
 @media(prefers-reduced-motion:reduce){.tech-carousel .tech-grid.tech-carousel-track{animation:none}}

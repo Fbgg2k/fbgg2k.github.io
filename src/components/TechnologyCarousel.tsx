@@ -3,17 +3,24 @@ import {motion} from 'motion/react'
 import {technologies} from '../data/portfolio'
 import {TechnologyIcon} from './TechnologyIcon'
 
-function renderTechnology([name,group]:typeof technologies[number],isClone=false){
- return <motion.article className="tech-card" key={isClone?`clone-${name}`:name} role="listitem" aria-hidden={isClone} aria-roledescription="item" aria-label={`${name}, ${group}`} whileHover={{y:-5,borderColor:'rgba(146,119,255,.7)'}}>
+function renderTechnology([name]:typeof technologies[number],isClone=false){
+ return <motion.article className="tech-card" key={isClone?`clone-${name}`:name} role="listitem" aria-hidden={isClone} aria-roledescription="item" aria-label={name} whileHover={{y:-5,borderColor:'rgba(146,119,255,.7)'}}>
   <span className="tech-card-icon"><TechnologyIcon name={name}/></span>
   <b>{name}</b>
-  <small>{group}</small>
  </motion.article>
 }
 
 export function TechnologyCarousel(){
  const carouselRef=useRef<HTMLDivElement>(null)
+ const trackRef=useRef<HTMLDivElement>(null)
+ const isHovering=useRef(false)
+ const isFocused=useRef(false)
  const [isVisible,setIsVisible]=useState(false)
+
+ function updatePlaybackRate(){
+  const playbackRate=isHovering.current||isFocused.current?2:1
+  trackRef.current?.getAnimations()[0]?.updatePlaybackRate(playbackRate)
+ }
 
  useEffect(()=>{
   const carousel=carouselRef.current
@@ -23,8 +30,8 @@ export function TechnologyCarousel(){
   return()=>observer.disconnect()
  },[])
 
- return <div className={`tech-carousel${isVisible?' is-visible':''}`} ref={carouselRef} role="region" aria-label="Tecnologias do portfólio" aria-roledescription="carrossel" tabIndex={0}>
-  <div className="tech-grid tech-carousel-track">
+ return <div className={`tech-carousel${isVisible?' is-visible':''}`} ref={carouselRef} role="region" aria-label="Tecnologias do portfólio" aria-roledescription="carrossel" tabIndex={0} onMouseEnter={()=>{isHovering.current=true;updatePlaybackRate()}} onMouseLeave={()=>{isHovering.current=false;updatePlaybackRate()}} onFocusCapture={()=>{isFocused.current=true;updatePlaybackRate()}} onBlurCapture={()=>{isFocused.current=false;updatePlaybackRate()}}>
+  <div className="tech-grid tech-carousel-track" ref={trackRef}>
    <div className="tech-carousel-group" role="list" aria-label="Lista de tecnologias">
     {technologies.map(technology=>renderTechnology(technology))}
    </div>
