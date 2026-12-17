@@ -3,7 +3,7 @@ export const profile = {
   role: 'Desenvolvedor Full Stack Jr',
   headline: 'Transformo ideias em experiências digitais.',
   summary: 'Desenvolvedor em formação, interessado em construir aplicações web completas, bem estruturadas e focadas na experiência de quem usa.',
-  email: 'SEU_EMAIL_AQUI',
+  email: 'bferreirafelipe@gmail.com',
   github: 'https://github.com/Fbgg2k',
   linkedin: 'https://www.linkedin.com/in/fbferreiragg/'
 }

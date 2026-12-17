@@ -1,6 +1,6 @@
 import {useEffect,useState} from 'react'
 import {motion,useReducedMotion} from 'motion/react'
-import {ArrowDown,ArrowUpRight,Code2,ExternalLink, Github,Linkedin,Mail,MapPin,Sparkles,GraduationCap,BriefcaseBusiness} from 'lucide-react'
+import {ArrowDown,ArrowUpRight,Code2,Download,ExternalLink,Github,Linkedin,Mail,MapPin,Sparkles,GraduationCap,BriefcaseBusiness} from 'lucide-react'
 import {Navbar} from './components/Navbar'
 import {ScrollProgress} from './components/ScrollProgress'
 import {SectionHeading} from './components/SectionHeading'
@@ -22,11 +22,11 @@ export default function App(){
  <motion.h1 initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{duration:.7}}>Felipe <span>Ferreira</span></motion.h1>
  <motion.h2 initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.25}}>{profile.role}<b className="cursor">_</b></motion.h2>
  <p className="hero-description">{profile.headline} Exploro tecnologia, design e código para criar soluções úteis e experiências intuitivas.</p>
- <div className="hero-actions"><a className="button primary" href="#projects">Ver projetos <ArrowUpRight size={17}/></a><a className="button ghost" href="#contact">Vamos conversar <Mail size={17}/></a></div>
+ <div className="hero-actions"><a className="button primary" href="#projects">Ver projetos <ArrowUpRight size={17}/></a><a className="button ghost" href="#contact">Vamos conversar <Mail size={17}/></a><a className="button ghost" href={`${import.meta.env.BASE_URL}assets/documents/felipe-ferreira-cv.pdf`} target="_blank" rel="noreferrer">Currículo <Download size={17}/></a></div>
  <div className="hero-location"><MapPin size={15}/> Brasil <span>•</span> Desenvolvendo o próximo passo</div></div>
  <motion.div className="hero-visual" initial={{opacity:0,scale:.9}} animate={{opacity:1,scale:1}} transition={{duration:.8,delay:.2}}>
  <div className="orbit orbit-a"/><div className="orbit orbit-b"/><div className="glow"/>
- <div className="portrait"><div className="portrait-placeholder"><strong>FF</strong><small>ADICIONE SUA FOTO</small></div></div>
+ <div className="portrait"><img src={`${import.meta.env.BASE_URL}images/felipe-ferreira.jpg`} alt="Felipe Ferreira" width="768" height="961"/></div>
  <div className="float-chip code-chip"><Code2 size={16}/> &lt;code /&gt;</div><div className="float-chip spark-chip"><Sparkles size={16}/> Criatividade + código</div>
  <div className="visual-caption"><i/> Construindo experiências digitais</div></motion.div></div>
  <a className="scroll-cue" href="#about">Explore <ArrowDown size={15}/></a></section>
