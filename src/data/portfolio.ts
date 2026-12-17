@@ -1,11 +1,11 @@
 export const profile = {
   name: 'Felipe Ferreira',
-  role: 'Desenvolvedor Full Stack',
+  role: 'Desenvolvedor Full Stack Jr',
   headline: 'Transformo ideias em experiências digitais.',
   summary: 'Desenvolvedor em formação, interessado em construir aplicações web completas, bem estruturadas e focadas na experiência de quem usa.',
   email: 'SEU_EMAIL_AQUI',
-  github: 'https://github.com/felipeferreira',
-  linkedin: 'https://www.linkedin.com/in/SEU_PERFIL_AQUI'
+  github: 'https://github.com/Fbgg2k',
+  linkedin: 'https://www.linkedin.com/in/fbferreiragg/'
 }
 export const technologies = [
   ['JavaScript','Frontend / Backend'],['TypeScript','Frontend / Backend'],['React','Frontend'],
