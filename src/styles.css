@@ -120,6 +120,11 @@
 .brand-home{width:19px;height:19px;color:var(--cyan);stroke-width:2}
 .brand-copy{display:grid;gap:3px}
 .brand-copy strong{font-size:.87rem;font-weight:780;letter-spacing:-.015em}
+.brand-name{display:flex;align-items:center}
+.brand-name-text{display:inline-block;color:var(--purple);clip-path:inset(0 100% 0 0);animation:brand-name-type 1.5s steps(15,end) both}
+.brand-caret{width:2px;height:.9em;margin-left:3px;background:var(--cyan);opacity:0;animation:brand-name-caret .55s steps(2,start) 1.5s 3}
+@keyframes brand-name-type{to{clip-path:inset(0 0 0 0)}}
+@keyframes brand-name-caret{0%,49%{opacity:1}50%,100%{opacity:0}}
 .brand-copy small{color:var(--muted);font-size:.61rem;font-weight:650;letter-spacing:.08em;text-transform:uppercase}
 .nav-links{display:flex;align-items:center;gap:7px;margin-left:auto;padding:7px;border:1px solid var(--line);border-radius:15px;background:#ffffff05;color:#aeb8ce;font-size:.81rem}
 .nav-links>a{min-height:40px;display:flex;align-items:center;padding:0 14px;border-radius:10px;transition:background .18s ease,color .18s ease}
@@ -211,7 +216,7 @@
 .footer-tech-icon{width:17px;height:17px;flex:none}
 .footer-coffee-icon{width:25px;height:25px;flex:none;image-rendering:pixelated}
 .footer-name{display:inline-flex;align-items:center}
-.footer-name-text{display:inline-block;clip-path:inset(0 100% 0 0)}
+.footer-name-text{display:inline-block;color:var(--purple);font-size:.87rem;font-weight:780;letter-spacing:-.015em;clip-path:inset(0 100% 0 0)}
 .footer-name-text.is-visible{animation:footer-name-type 1.5s steps(15,end) both}
 .footer-caret{width:2px;height:.9em;margin-left:3px;background:var(--cyan);opacity:0}
 .footer-caret.is-visible{animation:footer-name-caret .55s steps(2,start) 1.5s 3}
@@ -229,5 +234,5 @@
 @media(prefers-reduced-motion:reduce){.language-toggle{transition:none}}
 @media(max-width:380px){.nav{gap:5px}.brand-mark{width:38px;height:38px}.nav-actions{gap:4px}}
 @media(max-width:320px){.nav{gap:4px}.brand{gap:7px}.brand-mark{width:34px;height:34px}.brand-copy strong{font-size:.7rem}.nav-actions{gap:3px}.theme-toggle,.language-toggle,.menu-toggle{width:32px;height:32px}.theme-toggle svg,.menu-toggle svg{width:16px;height:16px}.language-toggle svg{width:20px;height:20px}.footer{column-gap:12px}.footer-tech-item{width:32px;height:32px;min-height:32px;padding:0}}
-@media(prefers-reduced-motion:reduce){.footer-name-text,.footer-name-text.is-visible{clip-path:none;animation:none}.footer-caret{display:none}}
+@media(prefers-reduced-motion:reduce){.brand-name-text,.brand-caret,.footer-name-text,.footer-name-text.is-visible{clip-path:none;animation:none}.footer-caret{display:none}}
 @media(max-width:1023px){.scroll-progress{top:72px}}

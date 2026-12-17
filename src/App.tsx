@@ -22,7 +22,7 @@ function Reveal({children,delay=0}:{children:React.ReactNode;delay?:number}){
 }
 function FooterCredit({year}:{year:number}){
  const nameRef=useRef<HTMLSpanElement>(null)
- const isInView=useInView(nameRef,{once:true})
+ const isInView=useInView(nameRef)
  return <p className="footer-copyright">© {year} <span className="footer-name"><span ref={nameRef} className={`footer-name-text${isInView?' is-visible':''}`}>Felipe Ferreira</span><span className={`footer-caret${isInView?' is-visible':''}`} aria-hidden="true"/></span></p>
 }
 function CoffeePixelIcon({label}:{label:string}){
