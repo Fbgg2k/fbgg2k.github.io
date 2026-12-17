@@ -14,9 +14,21 @@ export const technologies = [
   ['Git','Ferramentas'],['Linux','Ferramentas']
 ]
 export const experiences = [
-  {period:'Julho de 2024 — Janeiro de 2025',title:'Full-Stack Web Developer — Grupo TecnoSpeed',description:'Residência de software remota em parceria com a Softex, utilizando JavaScript, React, Node.js, MongoDB e integração de APIs.'},
-  {period:'Julho de 2023 — Dezembro de 2026',title:'Bacharelado em Engenharia de Software — Universidade Pitágoras Unopar Anhanguera',description:'Formação superior em desenvolvimento de software, engenharia, arquitetura de sistemas, bancos de dados e práticas de qualidade.'},
-  {period:'Certificações e cursos',title:'Formação técnica e continuada',description:'Técnico em Desenvolvimento de Sistemas pelo IFSULDEMINAS, Recode Pro 2023, Fullstack Jr pela Startse, MJV School Node.js/Angular, Alura Java/Spring Boot, CS50 e outras formações.'}
+  {
+    period: 'Julho de 2024 — Janeiro de 2025',
+    title: 'Full-Stack Web Developer — Grupo TecnoSpeed',
+    description: 'Atuação no desenvolvimento de um e-commerce do zero, hospedado em nuvem, com integrações via API ponta a ponta entre front-end, back-end e banco de dados, além de automação fiscal para notas e boletos. Construção e integração com ReactJS, Vite, Node.js e TypeScript; modelagem e persistência com MongoDB. Trabalhei em ciclos de até duas semanas, entregas semanais, alinhamentos recorrentes com o monitor e encontros mensais ou quinzenais com a diretoria, usando Trello e GitHub para organização e versionamento.'
+  },
+  {
+    period: 'Julho de 2023 — Dezembro de 2026',
+    title: 'Engenharia de Software (Bacharelado) — Anhanguera',
+    description: 'Estrutura curricular focada na união entre teoria e prática em projetos e disciplinas aplicadas. Estudos em sistemas operacionais, redes, sistemas distribuídos, arquitetura de software, computação em nuvem e infraestrutura ágil; engenharia de requisitos, UML, modelagem de dados, bancos relacionais e NoSQL, qualidade, testes e segurança da informação; programação web e mobile, gestão de projetos e projetos de extensão aplicados a demandas reais.'
+  },
+  {
+    period: 'Certificações e cursos',
+    title: 'Formação técnica e continuada',
+    description: 'Técnico em Desenvolvimento de Sistemas pelo IFSULDEMINAS — Campus Poços de Caldas, concluído em fevereiro de 2025. Formação técnica na área de Informação e Comunicação voltada ao desenvolvimento de sistemas. Também incluí Recode Pro 2023, Fullstack Jr pela Startse, MJV School Node.js/Angular, Alura Java/Spring Boot, CS50 e outras formações.'
+  }
 ]
 export const projects = [
   {name:'General Store',category:'E-commerce',description:'Aplicação de comércio eletrônico com catálogo, categorias e carrinho de compras.',stack:['React','Node.js','MySQL'],href:'https://github.com/felipeferreira'},
