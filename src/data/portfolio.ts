@@ -36,6 +36,8 @@ export const projects = [
     category: 'E-commerce',
     description: 'E-commerce completo desenvolvido na Residência de Software, com catálogo, carrinho, pagamento via Pix e emissão de notas fiscais por API.',
     stack: ['React', 'Vite', 'Node.js', 'MongoDB', 'Tailwind'],
+    visual: 'commerce',
+    previewTitle: 'Loja + checkout Pix',
     href: 'https://github.com/Fbgg2k/Projeto-ecommerce-Grupo-TecnoSpeed'
   },
   {
@@ -43,6 +45,8 @@ export const projects = [
     category: 'Aplicação web',
     description: 'Aplicação Angular integrada à PokéAPI pelo backend, com favoritos, autenticação JWT e grupos de batalha de até seis Pokémons.',
     stack: ['Angular', 'Python', 'SQLite', 'SQLAlchemy', 'JWT'],
+    visual: 'battle',
+    previewTitle: 'Monte sua equipe',
     href: 'https://github.com/Fbgg2k/desafio-kogui'
   },
   {
@@ -50,6 +54,8 @@ export const projects = [
     category: 'IA & automação',
     description: 'Frontend Next.js para o ecossistema Synesis Bio, com dashboard, chat inteligente, voz, calendário e integrações com Chatwoot e n8n.',
     stack: ['Next.js', 'Chatwoot', 'n8n', 'Supabase', 'LLM'],
+    visual: 'assistant',
+    previewTitle: 'Assistente inteligente',
     href: 'https://github.com/Fbgg2k/Synesis-Scribe'
   }
 ]
