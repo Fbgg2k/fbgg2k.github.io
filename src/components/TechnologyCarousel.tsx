@@ -1,6 +1,7 @@
 import {useEffect,useRef,useState} from 'react'
 import {motion} from 'motion/react'
 import {technologies} from '../data/portfolio'
+import {translations,type Language} from '../data/translations'
 import {TechnologyIcon} from './TechnologyIcon'
 
 function renderTechnology([name]:typeof technologies[number],isClone=false){
@@ -10,12 +11,13 @@ function renderTechnology([name]:typeof technologies[number],isClone=false){
  </motion.article>
 }
 
-export function TechnologyCarousel(){
+export function TechnologyCarousel({language}:{language:Language}){
  const carouselRef=useRef<HTMLDivElement>(null)
  const trackRef=useRef<HTMLDivElement>(null)
  const isHovering=useRef(false)
  const isFocused=useRef(false)
  const [isVisible,setIsVisible]=useState(false)
+ const t=translations[language].skills
 
  function updatePlaybackRate(){
   const playbackRate=isHovering.current||isFocused.current?2:1
@@ -30,9 +32,9 @@ export function TechnologyCarousel(){
   return()=>observer.disconnect()
  },[])
 
- return <div className={`tech-carousel${isVisible?' is-visible':''}`} ref={carouselRef} role="region" aria-label="Tecnologias do portfólio" aria-roledescription="carrossel" tabIndex={0} onMouseEnter={()=>{isHovering.current=true;updatePlaybackRate()}} onMouseLeave={()=>{isHovering.current=false;updatePlaybackRate()}} onFocusCapture={()=>{isFocused.current=true;updatePlaybackRate()}} onBlurCapture={()=>{isFocused.current=false;updatePlaybackRate()}}>
+ return <div className={`tech-carousel${isVisible?' is-visible':''}`} ref={carouselRef} role="region" aria-label={t.carouselLabel} aria-roledescription={t.carouselRoleDescription} tabIndex={0} onMouseEnter={()=>{isHovering.current=true;updatePlaybackRate()}} onMouseLeave={()=>{isHovering.current=false;updatePlaybackRate()}} onFocusCapture={()=>{isFocused.current=true;updatePlaybackRate()}} onBlurCapture={()=>{isFocused.current=false;updatePlaybackRate()}}>
   <div className="tech-grid tech-carousel-track" ref={trackRef}>
-   <div className="tech-carousel-group" role="list" aria-label="Lista de tecnologias">
+   <div className="tech-carousel-group" role="list" aria-label={t.listLabel}>
     {technologies.map(technology=>renderTechnology(technology))}
    </div>
    <div className="tech-carousel-group" aria-hidden="true">

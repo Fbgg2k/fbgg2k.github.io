@@ -209,3 +209,8 @@
 :root[data-theme="light"] .site-footer{background:linear-gradient(180deg,#e9eef8,#f4f7fc)}
 :root[data-theme="light"] .footer>a:last-child:hover{color:#4e3c9b;background:#6652c712}
 @media(max-width:700px){.footer{min-height:0;grid-template-columns:1fr auto;grid-template-areas:"brand back" "copyright copyright";gap:16px;padding-block:22px}.footer>span{text-align:left}}
+.language-toggle{width:40px;height:40px;display:grid;place-items:center;padding:0;border:1px solid var(--line);border-radius:12px;color:inherit;background:var(--surface);cursor:pointer;transition:border-color .2s,transform .2s}
+.language-toggle:hover{border-color:#9277ff99;transform:translateY(-1px)}
+.language-toggle:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
+.language-toggle svg{display:block;width:25px;height:25px;border-radius:50%;box-shadow:0 0 0 1px #ffffff38}
+@media(prefers-reduced-motion:reduce){.language-toggle{transition:none}}

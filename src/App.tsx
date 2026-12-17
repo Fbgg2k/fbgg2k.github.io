@@ -7,6 +7,7 @@ import {SectionHeading} from './components/SectionHeading'
 import {TechnologyCarousel} from './components/TechnologyCarousel'
 import {TechnologyIcon} from './components/TechnologyIcon'
 import {profile,experiences,projects} from './data/portfolio'
+import {translations,type Language} from './data/translations'
 
 function Reveal({children,delay=0}:{children:React.ReactNode;delay?:number}){
  const reduced=useReducedMotion()
@@ -14,55 +15,65 @@ function Reveal({children,delay=0}:{children:React.ReactNode;delay?:number}){
 }
 export default function App(){
  const [active,setActive]=useState('home')
- const [projectFilter,setProjectFilter]=useState('Todos')
- const projectCategories=['Todos',...Array.from(new Set(projects.map(project=>project.category)))]
- const filteredProjects=projectFilter==='Todos'?projects:projects.filter(project=>project.category===projectFilter)
+ const [language,setLanguage]=useState<Language>(()=>localStorage.getItem('portfolio-language')==='en'?'en':'pt-BR')
+ const [projectFilter,setProjectFilter]=useState('all')
+ const t=translations[language]
+ const profileText=language==='en'?profile.translations.en:profile
+ const projectCategories=[{id:'all',label:t.projects.all},...projects.filter((project,index)=>projects.findIndex(item=>item.category===project.category)===index).map(project=>({id:project.category,label:language==='en'?project.translations.en.category:project.category}))]
+ const filteredProjects=projectFilter==='all'?projects:projects.filter(project=>project.category===projectFilter)
+ useEffect(()=>{
+  localStorage.setItem('portfolio-language',language)
+  document.documentElement.lang=language
+  document.title=t.pageTitle
+  document.querySelector('meta[name="description"]')?.setAttribute('content',t.pageDescription)
+ },[language,t.pageDescription,t.pageTitle])
  useEffect(()=>{const nodes=document.querySelectorAll<HTMLElement>('main section[id]')
  const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)setActive(e.target.id)}),{rootMargin:'-35% 0px -55% 0px'})
  nodes.forEach(n=>observer.observe(n));return()=>observer.disconnect()},[])
  return <>
- <ScrollProgress/><Navbar activeSection={active}/><main>
+ <ScrollProgress/><Navbar activeSection={active} language={language} onToggleLanguage={()=>setLanguage(language==='pt-BR'?'en':'pt-BR')}/><main>
  <section className="hero section-shell" id="home"><div className="hero-grid container"><div className="hero-copy">
- <div className="availability"><i/> Disponível para oportunidades</div><p className="hero-kicker">Olá, eu sou</p>
+ <div className="availability"><i/> {t.hero.availability}</div><p className="hero-kicker">{t.hero.greeting}</p>
  <motion.h1 initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{duration:.7}}>Felipe <span>Ferreira</span></motion.h1>
- <motion.h2 initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.25}}>{profile.role}<b className="cursor">_</b></motion.h2>
- <p className="hero-description">{profile.headline} Exploro tecnologia, design e código para criar soluções úteis e experiências intuitivas.</p>
- <div className="hero-actions"><a className="button primary" href="#projects">Ver projetos <ArrowUpRight size={17}/></a><a className="button ghost" href="#contact">Vamos conversar <Mail size={17}/></a><a className="button ghost" href={`${import.meta.env.BASE_URL}assets/documents/felipe-ferreira-cv.pdf`} target="_blank" rel="noreferrer">Currículo <Download size={17}/></a></div>
- <div className="hero-location"><MapPin size={15}/> Brasil <span>•</span> Desenvolvendo o próximo passo</div></div>
+ <motion.h2 initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.25}}>{profileText.role}<b className="cursor">_</b></motion.h2>
+ <p className="hero-description">{profileText.headline} {t.hero.description}</p>
+ <div className="hero-actions"><a className="button primary" href="#projects">{t.hero.exploreProjects} <ArrowUpRight size={17}/></a><a className="button ghost" href="#contact">{t.hero.contact} <Mail size={17}/></a><a className="button ghost" href={`${import.meta.env.BASE_URL}assets/documents/felipe-ferreira-cv.pdf`} target="_blank" rel="noreferrer">{t.hero.resume} <Download size={17}/></a></div>
+ <div className="hero-location"><MapPin size={15}/> {t.hero.country} <span>•</span> {t.hero.nextStep}</div></div>
  <motion.div className="hero-visual" initial={{opacity:0,scale:.9}} animate={{opacity:1,scale:1}} transition={{duration:.8,delay:.2}}>
  <div className="orbit orbit-a"/><div className="orbit orbit-b"/><div className="glow"/>
  <svg className="hero-network" viewBox="0 0 420 340" fill="none" aria-hidden="true"><path d="m31 180 68-96 85 48 93-72 105 85M99 84l20 166 65-118 93 98 105-85M119 250l115-20 43 40"/><g><circle cx="31" cy="180" r="4"/><circle cx="99" cy="84" r="4"/><circle cx="119" cy="250" r="4"/><circle cx="184" cy="132" r="4"/><circle cx="277" cy="60" r="4"/><circle cx="277" cy="258" r="4"/><circle cx="382" cy="145" r="4"/></g></svg>
  <div className="portrait"><img src={`${import.meta.env.BASE_URL}images/felipe-ferreira.jpg`} alt="Felipe Ferreira" width="768" height="961"/></div>
- <div className="float-chip code-chip"><Code2 size={16}/> &lt;code /&gt;</div><div className="float-chip spark-chip"><Sparkles size={16}/> Criatividade + código</div>
- <div className="visual-caption"><i/> Construindo experiências digitais</div></motion.div></div>
- <a className="scroll-cue" href="#about">Explore <ArrowDown size={15}/></a></section>
- <section className="section-shell" id="about"><div className="container"><Reveal><SectionHeading eyebrow="01 / SOBRE" title="Um pouco sobre mim" description="Tecnologia, aprendizado contínuo e vontade de transformar problemas em soluções."/></Reveal>
- <div className="about-grid"><Reveal><article className="glass-card about-card"><span className="feature-icon"><Sparkles/></span><h3>Desenvolvimento com propósito</h3><p>{profile.summary} Gosto de aprender novas ferramentas, compreender desafios e evoluir continuamente como profissional.</p><p>Atualmente direciono meus estudos para desenvolvimento Full Stack, conectando interfaces, regras de negócio, APIs e persistência de dados.</p></article></Reveal>
- <Reveal delay={.12}><div className="facts"><div className="fact"><GraduationCap/><div><b>Formação</b><span>Engenharia de Software e Desenvolvimento de Sistemas</span></div></div><div className="fact"><BriefcaseBusiness/><div><b>Foco profissional</b><span>Desenvolvimento Full Stack</span></div></div><div className="fact"><Code2/><div><b>Interesses</b><span>Web, APIs, qualidade de software e boas práticas</span></div></div></div></Reveal></div></div></section>
- <section className="section-shell tinted" id="skills"><div className="container"><Reveal><SectionHeading eyebrow="02 / TECNOLOGIAS" title="Ferramentas que utilizo" description="Tecnologias com as quais estudo, pratico e desenvolvo projetos."/></Reveal>
- <TechnologyCarousel/></div></section>
- <section className="section-shell" id="experience"><div className="container"><Reveal><SectionHeading eyebrow="03 / TRAJETÓRIA" title="Experiência & formação" description="Marcos da minha caminhada profissional e de aprendizado."/></Reveal>
- <div className="timeline">{experiences.map((item,i)=>{const TimelineIcon=item.kind==='work'?BriefcaseBusiness:item.kind==='education'?GraduationCap:Award;return <Reveal key={item.title} delay={i*.08}><article className="timeline-item"><span className="timeline-dot"><TimelineIcon size={16}/></span><small>{item.period}</small><div className="timeline-card"><h3>{item.title}</h3><p>{item.description}</p></div></article></Reveal>})}</div></div></section>
- <section className="section-shell tinted" id="projects"><div className="container"><Reveal><SectionHeading eyebrow="04 / PROJETOS" title="Projetos em destaque" description="Experimentos, desafios e aplicações que fazem parte da minha evolução como desenvolvedor."/></Reveal>
- <div className="project-filters" role="group" aria-label="Filtrar projetos por categoria">{projectCategories.map(category=><button key={category} type="button" className={projectFilter===category?'active':''} aria-pressed={projectFilter===category} onClick={()=>setProjectFilter(category)}>{category}</button>)}</div>
+ <div className="float-chip code-chip"><Code2 size={16}/> &lt;code /&gt;</div><div className="float-chip spark-chip"><Sparkles size={16}/> {t.hero.creativity}</div>
+ <div className="visual-caption"><i/> {t.hero.visualCaption}</div></motion.div></div>
+ <a className="scroll-cue" href="#about">{t.hero.scrollCue} <ArrowDown size={15}/></a></section>
+ <section className="section-shell" id="about"><div className="container"><Reveal><SectionHeading eyebrow={t.about.eyebrow} title={t.about.title} description={t.about.description}/></Reveal>
+ <div className="about-grid"><Reveal><article className="glass-card about-card"><span className="feature-icon"><Sparkles/></span><h3>{t.about.cardTitle}</h3><p>{profileText.summary} {t.about.summarySuffix}</p><p>{t.about.currentFocus}</p></article></Reveal>
+ <Reveal delay={.12}><div className="facts"><div className="fact"><GraduationCap/><div><b>{t.about.education}</b><span>{t.about.educationValue}</span></div></div><div className="fact"><BriefcaseBusiness/><div><b>{t.about.professionalFocus}</b><span>{t.about.professionalFocusValue}</span></div></div><div className="fact"><Code2/><div><b>{t.about.interests}</b><span>{t.about.interestsValue}</span></div></div></div></Reveal></div></div></section>
+ <section className="section-shell tinted" id="skills"><div className="container"><Reveal><SectionHeading eyebrow={t.skills.eyebrow} title={t.skills.title} description={t.skills.description}/></Reveal>
+ <TechnologyCarousel language={language}/></div></section>
+ <section className="section-shell" id="experience"><div className="container"><Reveal><SectionHeading eyebrow={t.experience.eyebrow} title={t.experience.title} description={t.experience.description}/></Reveal>
+ <div className="timeline">{experiences.map((item,i)=>{const TimelineIcon=item.kind==='work'?BriefcaseBusiness:item.kind==='education'?GraduationCap:Award;const content=language==='en'?item.translations.en:item;return <Reveal key={item.kind} delay={i*.08}><article className="timeline-item"><span className="timeline-dot"><TimelineIcon size={16}/></span><small>{content.period}</small><div className="timeline-card"><h3>{content.title}</h3><p>{content.description}</p></div></article></Reveal>})}</div></div></section>
+ <section className="section-shell tinted" id="projects"><div className="container"><Reveal><SectionHeading eyebrow={t.projects.eyebrow} title={t.projects.title} description={t.projects.description}/></Reveal>
+ <div className="project-filters" role="group" aria-label={t.projects.filterLabel}>{projectCategories.map(({id,label})=><button key={id} type="button" className={projectFilter===id?'active':''} aria-pressed={projectFilter===id} onClick={()=>setProjectFilter(id)}>{label}</button>)}</div>
  <div className="projects-grid">{filteredProjects.map((p,i)=>{
   const projectNumber=String(projects.indexOf(p)+1).padStart(2,'0')
   const ProjectIcon=p.visual==='commerce'?ShoppingBag:p.visual==='battle'?Swords:Sparkles
+  const content=language==='en'?p.translations.en:p
   return <Reveal key={p.name} delay={i*.09}><motion.article className="project-card" whileHover={{y:-5}}>
    <div className={`project-art project-art--${p.visual}`} aria-hidden="true">
     <div className="project-art-orbit"/>
-    <div className="project-art-header"><span>PROJETO / {projectNumber}</span><span className="project-art-category">{p.category}</span></div>
-    <div className="project-art-preview"><span className="project-art-icon"><ProjectIcon size={23}/></span><span className="project-art-copy"><small>DESTAQUE</small><b>{p.previewTitle}</b></span><ArrowUpRight className="project-art-arrow" size={18}/></div>
+    <div className="project-art-header"><span>{t.projects.projectLabel} / {projectNumber}</span><span className="project-art-category">{content.category}</span></div>
+    <div className="project-art-preview"><span className="project-art-icon"><ProjectIcon size={23}/></span><span className="project-art-copy"><small>{t.projects.featured}</small><b>{content.previewTitle}</b></span><ArrowUpRight className="project-art-arrow" size={18}/></div>
     <span className="project-art-caption">{p.stack.slice(0,3).join(' · ')}</span>
    </div>
    <div className="project-body">
-    <h3>{p.name}</h3>
-    <p>{p.description}</p>
+    <h3>{content.name}</h3>
+    <p>{content.description}</p>
     <div className="tags">{p.stack.map(t=><span className="tech-tag" key={t}><TechnologyIcon name={t}/>{t}</span>)}</div>
-    <a href={p.href} target="_blank" rel="noreferrer"><span>Ver repositório</span><ArrowUpRight size={17}/></a>
+    <a href={p.href} target="_blank" rel="noreferrer"><span>{t.projects.repository}</span><ArrowUpRight size={17}/></a>
    </div>
   </motion.article></Reveal>
  })}</div></div></section>
- <section className="section-shell" id="contact"><div className="container"><Reveal><div className="contact-panel"><span className="eyebrow">05 / CONTATO</span><h2>Vamos construir algo <em>incrível?</em></h2><p>Estou aberto a trocar ideias, conhecer projetos e conversar sobre oportunidades na área de tecnologia.</p><div className="contact-actions"><a className="button primary" href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}`} target="_blank" rel="noopener noreferrer"><Mail size={17}/> Gmail</a><a className="button ghost" href={profile.github} target="_blank" rel="noreferrer"><Github size={17}/> GitHub</a><a className="button ghost" href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={17}/> LinkedIn</a></div></div></Reveal></div></section>
- </main><footer className="site-footer"><div className="footer container"><a className="brand" href="#home">FF<span>.</span></a><span>© {new Date().getFullYear()} Felipe Ferreira. Desenvolvido com React.</span><a href="#home">Voltar ao topo ↑</a></div></footer><span className="active-section" aria-hidden="true">{active}</span></>
+ <section className="section-shell" id="contact"><div className="container"><Reveal><div className="contact-panel"><span className="eyebrow">{t.contact.eyebrow}</span><h2>{t.contact.title} <em>{t.contact.emphasizedTitle}</em></h2><p>{t.contact.description}</p><div className="contact-actions"><a className="button primary" href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}`} target="_blank" rel="noopener noreferrer"><Mail size={17}/> Gmail</a><a className="button ghost" href={profile.github} target="_blank" rel="noreferrer"><Github size={17}/> GitHub</a><a className="button ghost" href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={17}/> LinkedIn</a></div></div></Reveal></div></section>
+ </main><footer className="site-footer"><div className="footer container"><a className="brand" href="#home">FF<span>.</span></a><span>© {new Date().getFullYear()} Felipe Ferreira. {t.footer.credit}</span><a href="#home">{t.footer.backToTop}</a></div></footer><span className="active-section" aria-hidden="true">{active}</span></>
 }

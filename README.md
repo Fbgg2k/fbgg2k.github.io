@@ -13,6 +13,9 @@ npm run dev
 ```
 Acesse `http://localhost:5173`.
 
+## Idiomas
+O portfólio oferece português do Brasil e inglês pelo seletor de bandeira na navegação. A escolha fica salva no navegador; textos gerais estão em `src/data/translations.ts` e as traduções de experiências e projetos em `src/data/portfolio.ts`.
+
 ## Validar produção
 ```bash
 npm run build
@@ -38,7 +41,7 @@ Como o repositório pertence ao usuário `Fbgg2k`, o Vite está configurado com 
 ```text
 src/
   components/   # Navbar, progresso de rolagem e títulos
-  data/         # Conteúdo editável do portfólio
+  data/         # Conteúdo do portfólio e traduções
   App.tsx
   main.tsx
   styles.css
