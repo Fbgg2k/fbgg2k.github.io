@@ -31,7 +31,25 @@ export const experiences = [
   }
 ]
 export const projects = [
-  {name:'General Store',category:'E-commerce',description:'Aplicação de comércio eletrônico com catálogo, categorias e carrinho de compras.',stack:['React','Node.js','MySQL'],href:'https://github.com/felipeferreira'},
-  {name:'Kogui',category:'Aplicação web',description:'Projeto com frontend, API backend, autenticação e integração com dados de Pokémon.',stack:['React','Python','SQLite'],href:'https://github.com/felipeferreira'},
-  {name:'Task Manager',category:'Produtividade',description:'Gerenciador de tarefas com operações CRUD e integração entre frontend e API.',stack:['Next.js','TypeScript','tRPC'],href:'https://github.com/felipeferreira'}
+  {
+    name: 'E-commerce — Grupo TecnoSpeed',
+    category: 'E-commerce',
+    description: 'E-commerce completo desenvolvido na Residência de Software, com catálogo, carrinho, pagamento via Pix e emissão de notas fiscais por API.',
+    stack: ['React', 'Vite', 'Node.js', 'MongoDB', 'Tailwind'],
+    href: 'https://github.com/Fbgg2k/Projeto-ecommerce-Grupo-TecnoSpeed'
+  },
+  {
+    name: 'Kogui',
+    category: 'Aplicação web',
+    description: 'Aplicação Angular integrada à PokéAPI pelo backend, com favoritos, autenticação JWT e grupos de batalha de até seis Pokémons.',
+    stack: ['Angular', 'Python', 'SQLite', 'SQLAlchemy', 'JWT'],
+    href: 'https://github.com/Fbgg2k/desafio-kogui'
+  },
+  {
+    name: 'Synesis Scribe',
+    category: 'IA & automação',
+    description: 'Frontend Next.js para o ecossistema Synesis Bio, com dashboard, chat inteligente, voz, calendário e integrações com Chatwoot e n8n.',
+    stack: ['Next.js', 'Chatwoot', 'n8n', 'Supabase', 'LLM'],
+    href: 'https://github.com/Fbgg2k/Synesis-Scribe'
+  }
 ]
