@@ -27,7 +27,7 @@ export const experiences = [
   {
     period: 'Certificações e cursos',
     title: 'Formação técnica e continuada',
-    description: 'Técnico em Desenvolvimento de Sistemas pelo IFSULDEMINAS — Campus Poços de Caldas, concluído em fevereiro de 2025. Formação técnica na área de Informação e Comunicação voltada ao desenvolvimento de sistemas. Também incluí Recode Pro 2023, Fullstack Jr pela Startse, MJV School Node.js/Angular, Alura Java/Spring Boot, CS50 e outras formações.'
+    description: 'Técnico em Desenvolvimento de Sistemas pelo IFSULDEMINAS — Campus Poços de Caldas, concluído em fevereiro de 2025. Formação técnica na área de Informação e Comunicação voltada ao desenvolvimento de sistemas. Também concluí formações como Recode Pro 2023, Fullstack Jr pela Startse, MJV School Node.js/Angular e Alura Java/Spring Boot.'
   }
 ]
 export const projects = [
