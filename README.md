@@ -26,14 +26,13 @@ npm run preview
 4. Substitua os links provisórios pelos repositórios corretos.
 5. Adicione seu currículo PDF em `public/` quando estiver pronto.
 
-## Publicar em felipeferreira.github.io
-1. Crie um repositório público chamado exatamente `felipeferreira.github.io`.
-2. Envie os arquivos para a branch `main`.
-3. No GitHub, abra Settings → Pages e selecione GitHub Actions como fonte.
-4. A workflow `.github/workflows/deploy.yml` compila e publica a cada push em `main`.
-5. Acompanhe a execução em Actions e acesse https://felipeferreira.github.io.
+## Publicar no GitHub Pages
+1. Envie os arquivos para a branch `main`.
+2. No GitHub, abra Settings → Pages e selecione GitHub Actions como fonte.
+3. A workflow `.github/workflows/deploy.yml` compila e publica a cada push em `main`.
+4. Acompanhe a execução em Actions e acesse https://fbgg2k.github.io/felipeferreira.github.io/.
 
-O Vite está configurado com `base: '/'`, adequado ao repositório de usuário `felipeferreira.github.io`.
+Como o repositório pertence ao usuário `Fbgg2k`, o Vite está configurado com `base: '/felipeferreira.github.io/'`, adequado ao site de projeto.
 
 ## Estrutura
 ```text
