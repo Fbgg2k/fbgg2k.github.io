@@ -30,13 +30,13 @@ declare global {
 
 const copy = {
   'pt-BR': {
-    title: 'Felipe AI',
-    open: 'Abrir conversa com o Felipe AI',
+    title: 'Assist AI',
+    open: 'Abrir conversa com Assist AI',
     close: 'Fechar conversa',
     placeholder: 'Pergunte sobre o Felipe...',
     send: 'Enviar mensagem',
-    loading: 'Felipe AI está respondendo',
-    greeting: 'Olá! Sou o Felipe AI. Posso falar sobre a trajetória, os projetos e as tecnologias do Felipe.',
+    loading: 'Assist AI está respondendo',
+    greeting: 'Olá! Sou o Assist AI. Posso falar sobre a trajetória, os projetos e as tecnologias do Felipe.',
     aiNotice: 'Respostas geradas por IA. Podem conter erros.',
     privacy: 'Sua mensagem será enviada ao Google Gemini para gerar a resposta.',
     unavailable: 'O assistente está temporariamente indisponível. Tente novamente em instantes.',
@@ -46,13 +46,13 @@ const copy = {
     suggested: ['Quais tecnologias o Felipe utiliza?', 'Quais projetos ele desenvolveu?', 'Qual é a formação dele?']
   },
   en: {
-    title: 'Felipe AI',
-    open: 'Open conversation with Felipe AI',
+    title: 'Assist AI',
+    open: 'Open conversation with Assist AI',
     close: 'Close conversation',
     placeholder: 'Ask about Felipe...',
     send: 'Send message',
-    loading: 'Felipe AI is responding',
-    greeting: 'Hello! I am Felipe AI. I can talk about Felipe’s career, projects, and technologies.',
+    loading: 'Assist AI is responding',
+    greeting: 'Hello! I am Assist AI. I can talk about Felipe’s career, projects, and technologies.',
     aiNotice: 'AI-generated responses. They may contain errors.',
     privacy: 'Your message is sent to Google Gemini to generate the response.',
     unavailable: 'The assistant is temporarily unavailable. Please try again shortly.',
