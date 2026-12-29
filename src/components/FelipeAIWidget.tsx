@@ -19,6 +19,8 @@ declare global {
         'expired-callback': () => void
         'error-callback': () => void
         theme?: 'light' | 'dark'
+        size?: 'normal' | 'compact' | 'flexible'
+        appearance?: 'always' | 'execute' | 'interaction-only'
       }) => string
       reset: (widgetId: string) => void
       remove: (widgetId: string) => void
@@ -40,6 +42,7 @@ const copy = {
     unavailable: 'O assistente está temporariamente indisponível. Tente novamente em instantes.',
     empty: 'Escreva uma pergunta antes de enviar.',
     botNotConfigured: 'A proteção anti-bot ainda não está configurada.',
+    turnstileUnavailable: 'Não foi possível carregar a verificação de segurança. Recarregue a página e tente novamente.',
     suggested: ['Quais tecnologias o Felipe utiliza?', 'Quais projetos ele desenvolveu?', 'Qual é a formação dele?']
   },
   en: {
@@ -55,6 +58,7 @@ const copy = {
     unavailable: 'The assistant is temporarily unavailable. Please try again shortly.',
     empty: 'Write a question before sending.',
     botNotConfigured: 'Bot protection is not configured yet.',
+    turnstileUnavailable: 'The security check could not be loaded. Reload the page and try again.',
     suggested: ['Which technologies does Felipe use?', 'Which projects has he built?', 'What is his education?']
   }
 } as const
@@ -79,6 +83,7 @@ export function FelipeAIWidget({ language }: { language: Language }) {
   useEffect(() => {
     if (!open || !turnstileSiteKey || !turnstileContainer.current) return
 
+    let interval: number | undefined
     const renderWidget = () => {
       if (!window.turnstile || !turnstileContainer.current) return false
       turnstileWidgetId.current = window.turnstile.render(turnstileContainer.current, {
@@ -86,27 +91,37 @@ export function FelipeAIWidget({ language }: { language: Language }) {
         callback: setTurnstileToken,
         'expired-callback': () => setTurnstileToken(''),
         'error-callback': () => setTurnstileError(true),
+        size: 'compact',
+        appearance: 'interaction-only',
         theme: document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'
       })
+      setTurnstileError(false)
       return true
     }
 
-    if (renderWidget()) return
+    if (!renderWidget()) {
+      const existing = document.querySelector<HTMLScriptElement>('script[data-felipe-turnstile]')
+      if (!existing) {
+        const script = document.createElement('script')
+        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js'
+        script.async = true
+        script.defer = true
+        script.dataset.felipeTurnstile = 'true'
+        document.head.appendChild(script)
+      }
 
-    const existing = document.querySelector<HTMLScriptElement>('script[data-felipe-turnstile]')
-    if (!existing) {
-      const script = document.createElement('script')
-      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js'
-      script.async = true
-      script.defer = true
-      script.dataset.felipeTurnstile = 'true'
-      document.head.appendChild(script)
+      interval = window.setInterval(() => {
+        if (renderWidget() && interval !== undefined) window.clearInterval(interval)
+      }, 100)
     }
 
-    const interval = window.setInterval(() => {
-      if (renderWidget()) window.clearInterval(interval)
-    }, 100)
-    return () => window.clearInterval(interval)
+    return () => {
+      if (interval !== undefined) window.clearInterval(interval)
+      if (turnstileWidgetId.current && window.turnstile) {
+        window.turnstile.remove(turnstileWidgetId.current)
+        turnstileWidgetId.current = ''
+      }
+    }
   }, [open, turnstileSiteKey])
 
   useEffect(() => {
@@ -195,13 +210,6 @@ export function FelipeAIWidget({ language }: { language: Language }) {
             </div>
           )}
 
-          {turnstileError && <p className="felipe-ai-notice">{text.botNotConfigured}</p>}
-          {notice && <p className="felipe-ai-notice" role="status">{notice}</p>}
-
-          {turnstileSiteKey && (
-            <div className="felipe-ai-turnstile" ref={turnstileContainer} />
-          )}
-
           <form className="felipe-ai-form" onSubmit={event => { event.preventDefault(); void sendMessage() }}>
             <label className="sr-only" htmlFor="felipe-ai-message">{text.placeholder}</label>
             <input
@@ -216,6 +224,12 @@ export function FelipeAIWidget({ language }: { language: Language }) {
               {loading ? <LoaderCircle className="felipe-ai-spinner" size={18} /> : <Send size={18} />}
             </button>
           </form>
+
+          {turnstileSiteKey && (
+            <div className="felipe-ai-turnstile" ref={turnstileContainer} />
+          )}
+          {turnstileError && <p className="felipe-ai-notice" role="status">{text.turnstileUnavailable}</p>}
+          {notice && <p className="felipe-ai-notice" role="status">{notice}</p>}
           <p className="felipe-ai-disclaimer">{text.aiNotice} {text.privacy}</p>
         </motion.section>
       )}
