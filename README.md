@@ -22,6 +22,12 @@ npm run build
 npm run preview
 ```
 
+## Felipe AI
+
+O widget usa um Cloudflare Worker separado. Para desenvolvimento local, copie `.env.example` para `.env.local` e configure a Site Key pública do Turnstile. Inicie o Worker em `felipe-ai-worker` com `npm run dev` e o portfólio com `npm run dev`.
+
+Nunca coloque `GEMINI_API_KEY` nem `TURNSTILE_SECRET_KEY` no frontend. Essas secrets pertencem somente ao Worker, em `.dev.vars` local ou como Cloudflare Secrets em produção. Para publicar o frontend, configure `VITE_FELIPE_AI_API_URL` e `VITE_TURNSTILE_SITE_KEY` como GitHub Actions Variables do repositório.
+
 ## Personalização obrigatória
 1. Edite `src/data/portfolio.ts`: e-mail, LinkedIn, textos, experiências, projetos e links verdadeiros.
 2. Substitua o bloco FF em `src/App.tsx` por sua foto. Salve a imagem em `public/images/` e use `<img src="/images/felipe.jpg" ... />`.
