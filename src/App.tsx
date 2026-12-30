@@ -1,6 +1,6 @@
 import {useEffect,useRef,useState} from 'react'
 import {motion,useInView,useReducedMotion} from 'motion/react'
-import {ArrowDown,ArrowUpRight,Award,Code2,Download,Github,Linkedin,Mail,MapPin,ShoppingBag,Sparkles,GraduationCap,BriefcaseBusiness,Swords} from 'lucide-react'
+import {ArrowDown,ArrowUpRight,Award,Code2,Download,Mail,MapPin,ShoppingBag,Sparkles,GraduationCap,BriefcaseBusiness,Swords} from 'lucide-react'
 import {Navbar} from './components/Navbar'
 import {ScrollProgress} from './components/ScrollProgress'
 import {SectionHeading} from './components/SectionHeading'
